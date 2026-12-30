@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login page</title>
+</head>
+<body>
+    
+    <form onsubmit="submitData(e)">
+        
+        <input type="text" name="email" id="" placeholder="Enter your Email Id">
+
+        <input type="text" name="pass" id="" placeholder="Enter your pass">
+
+        <a href="/">Sing-Up</a>
+
+        <button>Submit</button>
+
+
+        <script>
+            let em = document.querySelectorAll('input')[0]
+            let p = document.querySelectorAll('input')[1]
+              
+            async function submitData(e){
+                e.preventDefault()
+
+                let email = em.value
+                let pass = p.value
+
+                let sendData = await axios.post("http://localhost:2000/submitlog",{email,pass})
+            }
+
+
+        </script>
+
+    </form>
+
+        
+       
+</body>
+</html>
